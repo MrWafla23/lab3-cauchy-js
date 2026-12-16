@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЛР3 — задача Коші: Ейлер, Хойн, РК4 (варіант 23)</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>Чисельні методи розв'язання задачі Коші</h1>
+  <div class="sub" id="subtitle">Варіант 23: y′ = −x/y, y(0) = 2, x ∈ [0; 1,5], точний розв'язок y = √(4 − x²)</div>
+</header>
+<main>
+  <aside id="panel">
+    <section>
+      <h3>Задача</h3>
+      <label>f(x, y) = <input id="f" type="text" value="-x/y"></label>
+      <label>точний y(x) = <input id="exact" type="text" value="sqrt(4 - x^2)" placeholder="необов'язково"></label>
+      <div class="grid2">
+        <label>x₀ <input id="x0" type="text" value="0"></label>
+        <label>y₀ <input id="y0" type="text" value="2"></label>
+        <label>кінець <input id="xend" type="text" value="1.5"></label>
+        <label>n <input id="nin" type="number" value="5" min="1" max="100000"></label>
+      </div>
+      <div class="row"><button id="apply">Застосувати</button><button id="variant">Варіант 23</button></div>
+    </section>
+    <section>
+      <h3>Кількість кроків n <span class="hint">клавіші 1/2/3</span></h3>
+      <div class="seg" id="seg-n"><button data-n="5">5</button><button data-n="10">10</button><button data-n="20">20</button></div>
+    </section>
+    <section>
+      <h3>Режим</h3>
+      <div class="seg col" id="seg-mode">
+        <button data-mode="sol">Розв'язок y(x)</button>
+        <button data-mode="err">Похибка |y(xᵢ) − yᵢ|</button>
+        <button data-mode="stiff">Стійкість: y′ = −20y (Ейлер)</button>
+        <button data-mode="lv">Хижак–жертва (РК4, бонус)</button>
+      </div>
+    </section>
+    <section>
+      <h3>Методи (Strategy)</h3>
+      <div id="methods"></div>
+      <label>Проміжні точки: <select id="focus"></select></label>
+    </section>
+    <section>
+      <h3>Анімація</h3>
+      <div class="row"><button id="play" title="Пробіл">▶</button><button id="step">Крок</button><button id="reset">⟲</button></div>
+      <label>Швидкість <input id="speed" type="range" min="0.25" max="4" step="0.25" value="1"></label>
+    </section>
+    <section>
+      <div class="row"><button id="csv">Експорт CSV</button></div>
+    </section>
+    <div id="msg" role="status"></div>
+  </aside>
+  <section id="view">
+    <div class="canvas-wrap views" id="views"><canvas id="main"></canvas><canvas id="main2"></canvas><div id="tip"></div></div>
+    <div id="info"></div>
+    <table id="results" class="tbl"></table>
+  </section>
+</main>
+<section id="six">
+  <h2>6 графіків для порівняння (n = 5, 10, 20)</h2>
+  <div class="minis">
+    <canvas id="s5"></canvas><canvas id="s10"></canvas><canvas id="s20"></canvas>
+    <canvas id="e5"></canvas><canvas id="e10"></canvas><canvas id="e20"></canvas>
+  </div>
+  <h2>Порядок точності: e(h) / e(h/2)</h2>
+  <table id="order" class="tbl"></table>
+  <p class="small">Теоретичні відношення: Ейлер ≈ 2, Хойн ≈ 4, РК4 ≈ 16 (крок h ділиться навпіл: n = 5 → 10 → 20).</p>
+</section>
+<script src="js/expr.js"></script>
+<script src="js/ode.js"></script>
+<script src="js/scale.js"></script>
+<script src="js/chart.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
