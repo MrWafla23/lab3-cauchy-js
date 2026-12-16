@@ -1,0 +1,14 @@
+digraph G { node [shape=box, style="rounded,filled", fillcolor="#eef4fb", fontname="DejaVu Sans", fontsize=11]; edge [fontname="DejaVu Sans", fontsize=10]; graph [fontname="DejaVu Sans"];
+s [label="Початок", shape=ellipse, fillcolor="#d9ead3"];
+in [label="Вхід: f(x, y), x₀, y₀, b, n", shape=parallelogram];
+h [label="h = (b − x₀)/n; i = 0"];
+c [label="i < n ?", shape=diamond, fillcolor="#fff2cc"];
+k [label="k₁ = f(xᵢ, yᵢ)"];
+y [label="yᵢ₊₁ = yᵢ + h·k₁\nxᵢ₊₁ = xᵢ + h"];
+ov [label="|yᵢ₊₁| скінченне ?", shape=diamond, fillcolor="#fff2cc"];
+st [label="overflow = true;\nзупинити", fillcolor="#f4cccc"];
+inc [label="i = i + 1"];
+out [label="Вихід: {xᵢ}, {yᵢ}, h", shape=parallelogram];
+e [label="Кінець", shape=ellipse, fillcolor="#d9ead3"];
+s->in->h->c; c->k [label="так"]; c->out [label="ні"]; k->y->ov; ov->inc [label="так"]; ov->st [label="ні"]; st->out; inc->c; out->e;
+}

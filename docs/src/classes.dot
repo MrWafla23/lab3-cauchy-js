@@ -1,0 +1,20 @@
+digraph C { rankdir=BT; node [shape=record, fontname="DejaVu Sans", fontsize=10, style=filled, fillcolor="#fdfdf3"]; edge [fontname="DejaVu Sans", fontsize=9];
+ms [label="{«abstract» MethodStrategy|+ id: string\l+ name: string\l+ order: number\l+ color: string\l|+ step(f, x, y, h): \{y, stages\}\l}", fillcolor="#eef4fb"];
+eu [label="{EulerMethod||+ step(f, x, y, h)\l}"];
+he [label="{HeunMethod||+ step(f, x, y, h)\l}"];
+rk [label="{RK4Method||+ step(f, x, y, h)\l}"];
+mp [label="{MidpointMethod\n(у тесті Т-11)||+ step(f, x, y, h)\l}", style="filled,dashed"];
+reg [label="{MethodRegistry|- map: Map\l|+ register(strategy)\l+ get(id): MethodStrategy\l+ list(): MethodStrategy[]\l}"];
+sol [label="{Solver «context»|- strategy: MethodStrategy\l|+ setStrategy(s)\l+ solve(\{f, x0, y0, xEnd, n\}): Solution\l}"];
+ode [label="{«module UMD» Ode (ode.js)|VARIANT, STIFF, LOTKA\l|+ timeSolve(), errors(), orderRatios()\l+ eulerGrowth(λ, h), rk4System()\l+ lotkaVolterra(), lotkaInvariant()\l+ toCSV(solutions, exact)\l}"];
+ex [label="{«module UMD» Expr (expr.js)||+ compile(src, vars): Function\l(рекурсивний спуск, без eval)\l}"];
+scale [label="{«module UMD» Scale (scale.js)||+ computeBounds(), approach()\l+ niceTicks(), logTicks()\l}"];
+plot [label="{Plot (chart.js)|- canvas, opts, bounds\l|+ draw(series, bounds, extra)\l}"];
+app [label="{«IIFE» app (app.js)|- state: \{problem, n, mode, enabled,\l   focus, anim, bounds, sols\}\l|+ update(), scene(), render()\l+ renderTable(), renderMinis()\l+ applyProblem(), exportCSV()\l}"];
+eu->ms [arrowhead=empty]; he->ms [arrowhead=empty]; rk->ms [arrowhead=empty]; mp->ms [arrowhead=empty];
+reg->ms [dir=back, arrowtail=odiamond, label="0..*"];
+sol->ms [arrowhead=vee, label="strategy"];
+ode->reg [style=dashed, arrowhead=vee, label="містить"]; ode->sol [style=dashed, arrowhead=vee, label="містить"];
+app->ode [style=dashed, arrowhead=vee, label="«use»"]; app->ex [style=dashed, arrowhead=vee, label="«use»"];
+app->plot [style=dashed, arrowhead=vee, label="створює (main + 6 міні)"]; plot->scale [style=dashed, arrowhead=vee]; app->scale [style=dashed, arrowhead=vee];
+}

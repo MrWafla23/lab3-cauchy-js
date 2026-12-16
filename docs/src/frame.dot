@@ -1,0 +1,14 @@
+digraph G { node [shape=box, style="rounded,filled", fillcolor="#eef4fb", fontname="DejaVu Sans", fontsize=11]; edge [fontname="DejaVu Sans", fontsize=10]; graph [fontname="DejaVu Sans"];
+s [label="requestAnimationFrame(ts)", shape=ellipse, fillcolor="#d9ead3"];
+dt [label="dt = ts − tₚᵣₑᵥ"];
+pl [label="анімація відтворюється ?", shape=diamond, fillcolor="#fff2cc"];
+fr [label="anim.t += dt·speed\nкадр = ⌊t⌋ (крок i, етап k₁…k₄)"];
+sc [label="scene(): видимі точки yᵢ (i ≤ кадр),\nвідрізки k-нахилів, підписи, нотатка"];
+cb [label="target = Scale.computeBounds(видимі серії,\n{padY, logY для похибок})"];
+ap [label="bounds = Scale.approach(bounds, target, 1 − e^(−dt/τ))"];
+dr [label="Plot.draw(series, bounds, extra)"];
+en [label="кадр = останній ?", shape=diamond, fillcolor="#fff2cc"];
+stp [label="зупинити відтворення"];
+nx [label="запит наступного кадру", shape=ellipse, fillcolor="#d9ead3"];
+s->dt->pl; pl->fr [label="так"]; pl->sc [label="ні"]; fr->sc->cb->ap->dr->en; en->stp [label="так"]; en->nx [label="ні"]; stp->nx;
+}
