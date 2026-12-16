@@ -56,8 +56,26 @@ for (let i = 0; i <= 150; i++) {
 }
 
 fs.mkdirSync(path.join(__dirname, 'results'), { recursive: true });
+// критичний аналіз: типові помилки в РК4 і їх виявлення тестом порядку
+class RK4WrongHalf extends O.MethodStrategy {
+  constructor() { super('rk4_wrong_half', 'РК4 (h замість h/2)', 4, '#000'); }
+  step(f, x, y, h) {
+    const k1 = f(x, y), k2 = f(x + h / 2, y + h * k1), k3 = f(x + h / 2, y + h * k2), k4 = f(x + h, y + h * k3);
+    return { y: y + (h / 6) * (k1 + 2 * k2 + 2 * k3 + k4), stages: [] };
+  }
+}
+class RK4WrongWeights extends O.MethodStrategy {
+  constructor() { super('rk4_wrong_w', 'РК4 (хибні ваги)', 4, '#000'); }
+  step(f, x, y, h) {
+    const k1 = f(x, y), k2 = f(x + h / 2, y + h / 2 * k1), k3 = f(x + h / 2, y + h / 2 * k2), k4 = f(x + h, y + h * k3);
+    return { y: y + (h / 6) * (k1 + k2 + k3 + k4), stages: [] };
+  }
+}
+O.MethodRegistry.register(new RK4WrongHalf()); O.MethodRegistry.register(new RK4WrongWeights());
+const buggy = { half: O.orderRatios(V, 'rk4_wrong_half'), weights: O.orderRatios(V, 'rk4_wrong_w') };
+
 fs.writeFileSync(path.join(__dirname, 'results', 'results.json'),
-  JSON.stringify({ node: process.version, rows, order, control, stiff, lv: lvStats, subst }, null, 1));
+  JSON.stringify({ node: process.version, rows, order, control, stiff, lv: lvStats, subst, buggy }, null, 1));
 
 const NAMES = { euler: 'Ейлер', heun: 'Хойн', rk4: 'РК4' };
 console.log(' n   метод    max|e|      |e(b)|     час, мс');

@@ -6,9 +6,9 @@ c [label="i < n ?", shape=diamond, fillcolor="#fff2cc"];
 k [label="k₁ = f(xᵢ, yᵢ)\nk₂ = f(xᵢ + h, yᵢ + h·k₁)"];
 y [label="yᵢ₊₁ = yᵢ + h·(k₁ + k₂)/2\nxᵢ₊₁ = xᵢ + h"];
 ov [label="|yᵢ₊₁| скінченне ?", shape=diamond, fillcolor="#fff2cc"];
-st [label="overflow = true;\nзупинити", fillcolor="#f4cccc"];
+st [label="overflow = true\n(позначити, далі NaN/∞)", fillcolor="#f4cccc"];
 inc [label="i = i + 1"];
 out [label="Вихід: {xᵢ}, {yᵢ}, h", shape=parallelogram];
 e [label="Кінець", shape=ellipse, fillcolor="#d9ead3"];
-s->in->h->c; c->k [label="так"]; c->out [label="ні"]; k->y->ov; ov->inc [label="так"]; ov->st [label="ні"]; st->out; inc->c; out->e;
+s->in->h->c; c->k [label="так"]; c->out [label="ні"]; k->y->ov; ov->inc [label="так"]; ov->st [label="ні"]; st->inc; inc->c; out->e;
 }
