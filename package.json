@@ -1,0 +1,14 @@
+{
+  "name": "lab3-cauchy",
+  "version": "1.0.0",
+  "description": "ЛР3: задача Коші — Ейлер, Хойн, РК4 (Strategy), стійкість, Лотки–Вольтерри; варіант 23",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:unit": "node --test tests/expr.test.js tests/ode.test.js tests/scale.test.js",
+    "test:ui": "node --test tests/ui.test.js",
+    "experiments": "node experiments.js",
+    "screens": "node scripts/screens.js"
+  },
+  "devDependencies": { "playwright": "^1.47.0" }
+}
